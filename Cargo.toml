@@ -1,0 +1,84 @@
+[workspace]
+resolver = "2"
+members = [
+    ".",
+    "crates/jot-model",
+]
+
+[workspace.package]
+version = "0.3.11"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/feimao999/jotlite-server"
+
+[workspace.dependencies]
+jot-model = { path = "crates/jot-model" }
+anyhow = "1"
+thiserror = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+chrono-tz = "0.10"
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+rand = "0.8"
+argon2 = "0.5"
+sha2 = "0.10"
+hex = "0.4"
+axum = { version = "0.8", features = ["macros"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["trace", "limit", "cors"] }
+comrak = { version = "0.29", default-features = false }
+ammonia = "4"
+clap = { version = "4", features = ["derive"] }
+toml = "0.8"
+base64 = "0.22"
+tempfile = "3"
+
+[package]
+name = "jot-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+jot-model.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+axum.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+rusqlite.workspace = true
+argon2.workspace = true
+rand.workspace = true
+sha2.workspace = true
+hex.workspace = true
+uuid.workspace = true
+chrono.workspace = true
+chrono-tz.workspace = true
+clap.workspace = true
+toml.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+reqwest.workspace = true
+base64.workspace = true
+comrak.workspace = true
+ammonia.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

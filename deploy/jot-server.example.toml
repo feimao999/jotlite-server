@@ -1,0 +1,20 @@
+# Example configuration for jot-server
+# Pass with `jot-server --config /path/to/jot-server.toml` or `JOT_CONFIG=...`
+# Environment variables (JOT_LISTEN, JOT_DATA_DIR, JOT_SESSION_TTL_DAYS, JOT_MAX_BODY_MB, JOT_CORS_ORIGIN)
+# override values specified here.
+
+listen = "0.0.0.0:22300"
+data_dir = "./data"
+session_ttl_days = 90
+max_body_mb = 50
+# cors_origin = "*"
+
+# Optional Authentik / OIDC SSO configuration (also configurable via JOT_OIDC_* env vars)
+# [oidc]
+# issuer = "https://auth.example.com/application/o/jotlite/"
+# client_id = "your-client-id"
+# client_secret = "your-client-secret"
+# public_base_url = "https://notes.example.com"
+# display_name = "Authentik SSO"
+# scopes = "openid email profile"
+# auto_provision = true

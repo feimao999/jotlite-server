@@ -1,0 +1,33 @@
+# JotLite Server minimal deployment example
+#
+# Usage:
+#   1. Replace `JOT_ADMIN_EMAIL` and `JOT_ADMIN_PASSWORD`, then run:
+#        docker compose -f deploy/docker-compose.example.yml up -d
+#   2. Open http://<your-host>:22400 (or your reverse-proxy HTTPS URL) and log in with the local admin.
+#   3. Configure Authentik / OIDC SSO directly in the Web Admin Console (`/admin/settings`) —
+#      changes take effect immediately without restarting the container.
+#   4. After logging in via Authentik and granting your Authentik user Admin in `/admin/users`,
+#      you can disable the break-glass local admin by setting `JOT_ADMIN_ENABLED: "false"` below
+#      and restarting the container.
+
+services:
+  jot-server:
+    image: ghcr.io/feimao999/jotlite-server:latest
+    container_name: jot-server
+    restart: unless-stopped
+    ports:
+      - "22400:22300"
+    environment:
+      # Server timezone for Web UI timestamps & logs (e.g. Asia/Shanghai, UTC, America/New_York)
+      TZ: "Asia/Shanghai"
+
+      # Single break-glass local administrator (exclusively managed by Compose;
+      # cannot be modified, disabled, or deleted from the Web UI, even by OIDC admins)
+      JOT_ADMIN_EMAIL: "admin@example.com"
+      JOT_ADMIN_PASSWORD: "change-me-strong-password"
+      JOT_ADMIN_ENABLED: "true"
+    volumes:
+      - jot_data:/data
+
+volumes:
+  jot_data:
